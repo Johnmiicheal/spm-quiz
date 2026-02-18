@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 
 const geist = Geist({
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     ],
   },
 };
-
+  
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -35,6 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geist.variable} font-sans antialiased`}>
+        <Analytics />
         {children}
       </body>
     </html>
